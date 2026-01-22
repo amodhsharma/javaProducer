@@ -1,5 +1,6 @@
 package com.example.javaProducer.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -7,6 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.example.javaProducer.entity.Student;
 import com.example.javaProducer.repository.StudentRepository;
+
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
 
 @Service
 public class StudentServiceImpl implements ServiceInterface {
@@ -20,9 +24,28 @@ public class StudentServiceImpl implements ServiceInterface {
     }
 
     @Override
+    @Retry(name = "TryFetchingAgain", fallbackMethod = "fallback")
+	@CircuitBreaker(name = "TryFetchingAgainPlease", fallbackMethod = "fallback")
     public List<Student> getAllStudentTags() {
-        return studentRepository.findAll();
+        List<Student> AllTheStudents = studentRepository.findAll();
+
+        if(AllTheStudents.size()>1) {
+		    throw new RuntimeException();
+        }
+        return AllTheStudents;
     }
+
+    public List<Student> fallback(Throwable ees) {
+		Student s1=new Student();
+		s1.setStudentName("Dummy");
+        s1.setStudentId(1L);
+        s1.setStudentAge(100);
+        s1.setFatherName("dummy");
+		
+		List<Student> finalList = new ArrayList<Student>();
+		finalList.add(s1);
+		return finalList;
+	}
 
     @Override
     public Student getSingleStudentInformation(long studentId) {
