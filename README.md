@@ -5,3 +5,47 @@
 3. **`src/main/java/com/example/javaProducer/repository/StudentRepository.java`**: Created a new JPA Repository interface to handle database operations for the Student entity.
 4. **`src/main/java/com/example/javaProducer/service/StudentServiceImpl.java`**: Injected `StudentRepository` and implemented CRUD methods, replacing previous placeholders with actual persistence logic.
 5. **`src/main/java/com/example/javaProducer/controller/Controller.java`**: Corrected a typo in the `editSingleStudentInformation` method name to match the service interface.
+
+
+Prequisite to running the command mvn spring-boot:run
+Make sure your database server is up and running 
+
+brew services start mysql@8.4
+mysql -u root
+
+------------------------------------------------------------------------------------------------
+
+While implementing Eureka, make sure in POM, the version is set to 3.5.8
+
+make the webmvc in to web 
+
+add <spring-cloud.version>2025.0.1</spring-cloud.version> in properties 
+
+add a new depenendency 
+
+<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+    	</dependency>	
+
+
+Add new artifact id <artifactId>spring-boot-starter-test</artifactId>
+
+Add new depenendency management 
+
+	<dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-dependencies</artifactId>
+        <version>${spring-cloud.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+
+and in application.properties, add 
+
+eureka.client.serviceUrl.defaultZone=http://localhost:8083/eureka
