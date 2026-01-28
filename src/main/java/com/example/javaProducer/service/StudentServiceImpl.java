@@ -23,38 +23,40 @@ public class StudentServiceImpl implements ServiceInterface {
         return studentRepository.save(student);
     }
 
+    //the name here is the instance name ( here TryFetchingAgain). it needs to match exactly in the application.properties and impl file.
     @Override
     @Retry(name = "TryFetchingAgain", fallbackMethod = "fallback")
-	@CircuitBreaker(name = "TryFetchingAgainPlease", fallbackMethod = "fallback")
+    @CircuitBreaker(name = "TryFetchingAgain", fallbackMethod = "fallback")
     public List<Student> getAllStudentTags() {
         List<Student> AllTheStudents = studentRepository.findAll();
 
-        if(AllTheStudents.size()>1) {
-		    throw new RuntimeException();
+        if (AllTheStudents.size() > 1) {
+            throw new RuntimeException();
         }
         return AllTheStudents;
     }
 
     public List<Student> fallback(Throwable ees) {
-		Student s1=new Student();
-		s1.setStudentName("Dummy");
-        s1.setStudentId(1L);
+        Student s1 = new Student();
+        s1.setStudentName("Dummy");
+        s1.setStudentId(100);
         s1.setStudentAge(100);
         s1.setFatherName("dummy");
-		
-		List<Student> finalList = new ArrayList<Student>();
-		finalList.add(s1);
-		return finalList;
-	}
 
-    @Override
-    public Student getSingleStudentInformation(long studentId) {
-        Optional<Student> student = studentRepository.findById(studentId);
-        return student.orElse(null);
+        List<Student> finalList = new ArrayList<Student>();
+        finalList.add(s1);
+        return finalList;
     }
 
     @Override
-    public Student editSingleStudentInformation(long studentId, Student student) {
+    public Student getSingleStudentInformation(int studentId) {
+        System.out.println(studentId);
+        Optional<Student> student = studentRepository.findById(studentId);
+        return student.get();
+    }
+
+    @Override
+    public Student editSingleStudentInformation(int studentId, Student student) {
         Optional<Student> existingStudentOptional = studentRepository.findById(studentId);
         if (existingStudentOptional.isPresent()) {
             Student existingStudent = existingStudentOptional.get();
@@ -67,7 +69,7 @@ public class StudentServiceImpl implements ServiceInterface {
     }
 
     @Override
-    public String deleteSingleStudentInformation(long studentId) {
+    public String deleteSingleStudentInformation(int studentId) {
         if (studentRepository.existsById(studentId)) {
             studentRepository.deleteById(studentId);
             return "Deleted student with ID: " + studentId;

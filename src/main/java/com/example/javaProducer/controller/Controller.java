@@ -34,18 +34,19 @@ public class Controller {
         return serviceInterface.getAllStudentTags();
     }
 
-    @GetMapping("{studentId}")
-    public Student getSingleStudentInformation(@PathVariable("studentId") long studentId){
+    @GetMapping("/{studentId}")
+    public Student getSingleStudentInformation(@PathVariable("studentId") int studentId){
+        // System.out.println(studentId);
         return serviceInterface.getSingleStudentInformation(studentId);
     }
 
     @PutMapping("{studentId}")
-    public Student editSingleStudentInformation(@PathVariable("studentId") long studentId, @RequestBody Student student){
+    public Student editSingleStudentInformation(@PathVariable("studentId") int studentId, @RequestBody Student student){
         return serviceInterface.editSingleStudentInformation(studentId, student);
     }
 
     @DeleteMapping("{studentId}")
-        public String deleteSingleStudentInformation(@PathVariable("studentId") long studentId){
+        public String deleteSingleStudentInformation(@PathVariable("studentId") int studentId){
             return serviceInterface.deleteSingleStudentInformation(studentId);
     }
 }

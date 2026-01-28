@@ -7,7 +7,7 @@ import jakarta.persistence.Id;
 public class Student {
     private String studentName;
     @Id
-    private Long studentId;
+    private int studentId;
     private int studentAge;
     private String fatherName;
 
@@ -19,11 +19,11 @@ public class Student {
         this.studentName = studentName;
     }
 
-    public Long getStudentId() {
+    public int getStudentId() {
         return studentId;
     }
 
-    public void setStudentId(Long studentId) {
+    public void setStudentId(int studentId) {
         this.studentId = studentId;
     }
 
